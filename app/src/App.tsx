@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router'
 import { lazy, Suspense } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import AppLayout from './components/AppLayout'
 import AdminRoute from './components/AdminRoute'
 import PrivateRoute from './components/PrivateRoute'
@@ -21,42 +22,45 @@ const DevotionalAdmin = lazy(() => import('./pages/admin/DevotionalAdmin'))
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<AppLayout />}>
-        <Route index element={<Suspense fallback={<Loading />}><Home /></Suspense>} />
-        <Route
-          path="dashboard"
-          element={
-            <PrivateRoute>
-              <Suspense fallback={<Loading />}>
-                <Dashboard />
-              </Suspense>
-            </PrivateRoute>
-          }
-        />
-        <Route path="bible" element={<Suspense fallback={<Loading />}><Bible /></Suspense>} />
-        <Route path="bible/:bookNumber" element={<Suspense fallback={<Loading />}><BibleChapter /></Suspense>} />
-        <Route path="bible/:bookNumber/:chapter" element={<Suspense fallback={<Loading />}><BibleReader /></Suspense>} />
-        <Route path="hymns" element={<Suspense fallback={<Loading />}><Hymns /></Suspense>} />
-        <Route path="hymns/:id" element={<Suspense fallback={<Loading />}><HymnDetail /></Suspense>} />
-        <Route path="devotionals" element={<Suspense fallback={<Loading />}><Devotionals /></Suspense>} />
-        <Route path="devotionals/:id" element={<Suspense fallback={<Loading />}><DevotionalDetail /></Suspense>} />
-        <Route path="community" element={<Suspense fallback={<Loading />}><Community /></Suspense>} />
-        <Route path="settings" element={<PrivateRoute><Suspense fallback={<Loading />}><Settings /></Suspense></PrivateRoute>} />
-        <Route
-          path="admin/devotionals"
-          element={
-            <AdminRoute>
-              <Suspense fallback={<Loading />}>
-                <DevotionalAdmin />
-              </Suspense>
-            </AdminRoute>
-          }
-        />
-      </Route>
-      <Route path="/login" element={<Suspense fallback={<Loading />}><Login /></Suspense>} />
-      <Route path="*" element={<Suspense fallback={<Loading />}><NotFound /></Suspense>} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/" element={<AppLayout />}>
+          <Route index element={<Suspense fallback={<Loading />}><Home /></Suspense>} />
+          <Route
+            path="dashboard"
+            element={
+              <PrivateRoute>
+                <Suspense fallback={<Loading />}>
+                  <Dashboard />
+                </Suspense>
+              </PrivateRoute>
+            }
+          />
+          <Route path="bible" element={<Suspense fallback={<Loading />}><Bible /></Suspense>} />
+          <Route path="bible/:bookNumber" element={<Suspense fallback={<Loading />}><BibleChapter /></Suspense>} />
+          <Route path="bible/:bookNumber/:chapter" element={<Suspense fallback={<Loading />}><BibleReader /></Suspense>} />
+          <Route path="hymns" element={<Suspense fallback={<Loading />}><Hymns /></Suspense>} />
+          <Route path="hymns/:id" element={<Suspense fallback={<Loading />}><HymnDetail /></Suspense>} />
+          <Route path="devotionals" element={<Suspense fallback={<Loading />}><Devotionals /></Suspense>} />
+          <Route path="devotionals/:id" element={<Suspense fallback={<Loading />}><DevotionalDetail /></Suspense>} />
+          <Route path="community" element={<Suspense fallback={<Loading />}><Community /></Suspense>} />
+          <Route path="settings" element={<PrivateRoute><Suspense fallback={<Loading />}><Settings /></Suspense></PrivateRoute>} />
+          <Route
+            path="admin/devotionals"
+            element={
+              <AdminRoute>
+                <Suspense fallback={<Loading />}>
+                  <DevotionalAdmin />
+                </Suspense>
+              </AdminRoute>
+            }
+          />
+        </Route>
+        <Route path="/login" element={<Suspense fallback={<Loading />}><Login /></Suspense>} />
+        <Route path="*" element={<Suspense fallback={<Loading />}><NotFound /></Suspense>} />
+      </Routes>
+      <Analytics />
+    </>
   )
 }
 
